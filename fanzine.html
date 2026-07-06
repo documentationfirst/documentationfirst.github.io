@@ -1,363 +1,363 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<title>Documentation-Driven Development — Fanzine #1</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@400;700&family=Oswald:wght@400;700&family=Bebas+Neue&display=swap');
+  <meta charset="UTF-8"/>
+  <title>Documentation-Driven Development — Fanzine #1</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@400;700&family=Oswald:wght@400;700&family=Bebas+Neue&display=swap');
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  @page {
-    size: A5;
-    margin: 0;
-  }
+    @page {
+      size: A5;
+      margin: 0;
+    }
 
-  body {
-    background: #d6d0c4;
-    font-family: 'Special Elite', 'Courier New', monospace;
-    color: #1a1a1a;
-  }
+    body {
+      background: #d6d0c4;
+      font-family: 'Special Elite', 'Courier New', monospace;
+      color: #1a1a1a;
+    }
 
-  /* ── EACH PAGE ── */
-  .zine-page {
-    width: 148mm;
-    height: 210mm;
-    background: #f5f0e8;
-    padding: 10mm 12mm;
-    margin: 0 auto 4mm;
-    position: relative;
-    overflow: hidden;
-    page-break-after: always;
-  }
+    /* ── EACH PAGE ── */
+    .zine-page {
+      width: 148mm;
+      height: 210mm;
+      background: #f5f0e8;
+      padding: 10mm 12mm;
+      margin: 0 auto 4mm;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+    }
 
-  @media print {
-    body { background: white; }
-    .zine-page { margin: 0; }
-  }
+    @media print {
+      body { background: white; }
+      .zine-page { margin: 0; }
+    }
 
-  /* ── NOISE ── */
-  .zine-page::after {
-    content: '';
-    position: absolute; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 100;
-  }
+    /* ── NOISE ── */
+    .zine-page::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 100;
+    }
 
-  /* ════════════════════════════
-     PAGE 1 — COVER
-  ════════════════════════════ */
-  .cover { background: #f5f0e8; }
+    /* ════════════════════════════
+       PAGE 1 — COVER
+    ════════════════════════════ */
+    .cover { background: #f5f0e8; }
 
-  .cover-band {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    background: #1a1a1a;
-    padding: 3mm 12mm;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 7pt;
-    color: #e8a020;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-  }
+    .cover-band {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      background: #1a1a1a;
+      padding: 3mm 12mm;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 7pt;
+      color: #e8a020;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
 
-  .cover-title-block {
-    position: absolute;
-    top: 16mm; left: 0; right: 0;
-    background: #1a1a1a;
-    padding: 6mm 12mm 5mm;
-  }
+    .cover-title-block {
+      position: absolute;
+      top: 16mm; left: 0; right: 0;
+      background: #1a1a1a;
+      padding: 6mm 12mm 5mm;
+    }
 
-  .cover-title {
-    font-family: 'Bebas Neue', 'Oswald', sans-serif;
-    font-size: 38pt;
-    line-height: 0.95;
-    color: #f5f0e8;
-    text-transform: uppercase;
-    letter-spacing: -1px;
-  }
+    .cover-title {
+      font-family: 'Bebas Neue', 'Oswald', sans-serif;
+      font-size: 38pt;
+      line-height: 0.95;
+      color: #f5f0e8;
+      text-transform: uppercase;
+      letter-spacing: -1px;
+    }
 
-  .cover-title span { color: #e8a020; }
+    .cover-title span { color: #e8a020; }
 
-  .cover-title-version {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 7pt;
-    color: #aaa;
-    margin-top: 2mm;
-    letter-spacing: 2px;
-  }
+    .cover-title-version {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 7pt;
+      color: #aaa;
+      margin-top: 2mm;
+      letter-spacing: 2px;
+    }
 
-  .cover-subtitle {
-    position: absolute;
-    top: 92mm; left: 12mm; right: 12mm;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 8.5pt;
-    color: #333;
-    line-height: 1.7;
-    border-top: 2px solid #1a1a1a;
-    padding-top: 3mm;
-  }
+    .cover-subtitle {
+      position: absolute;
+      top: 92mm; left: 12mm; right: 12mm;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 8.5pt;
+      color: #333;
+      line-height: 1.7;
+      border-top: 2px solid #1a1a1a;
+      padding-top: 3mm;
+    }
 
-  .cover-issue {
-    position: absolute;
-    bottom: 20mm; left: 12mm;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 6pt;
-    color: #555;
-    line-height: 1.8;
-  }
+    .cover-issue {
+      position: absolute;
+      bottom: 20mm; left: 12mm;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 6pt;
+      color: #555;
+      line-height: 1.8;
+    }
 
-  .cover-price {
-    position: absolute;
-    bottom: 20mm; right: 12mm;
-    border: 2px solid #1a1a1a;
-    color: #1a1a1a;
-    font-family: 'Oswald', sans-serif;
-    font-size: 9pt;
-    padding: 2mm 4mm;
-    text-align: center;
-    text-transform: uppercase;
-  }
+    .cover-price {
+      position: absolute;
+      bottom: 20mm; right: 12mm;
+      border: 2px solid #1a1a1a;
+      color: #1a1a1a;
+      font-family: 'Oswald', sans-serif;
+      font-size: 9pt;
+      padding: 2mm 4mm;
+      text-align: center;
+      text-transform: uppercase;
+    }
 
-  .cover-tagline {
-    position: absolute;
-    bottom: 10mm; left: 12mm; right: 12mm;
-    text-align: center;
-    font-family: 'Special Elite', monospace;
-    font-size: 7pt;
-    color: #888;
-    border-top: 1px solid #ccc;
-    padding-top: 2mm;
-  }
+    .cover-tagline {
+      position: absolute;
+      bottom: 10mm; left: 12mm; right: 12mm;
+      text-align: center;
+      font-family: 'Special Elite', monospace;
+      font-size: 7pt;
+      color: #888;
+      border-top: 1px solid #ccc;
+      padding-top: 2mm;
+    }
 
-  /* ════════════════════════════
-     INNER PAGES — COMMON
-  ════════════════════════════ */
-  .page-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    border-bottom: 2.5px solid #1a1a1a;
-    padding-bottom: 2mm;
-    margin-bottom: 5mm;
-  }
+    /* ════════════════════════════
+       INNER PAGES — COMMON
+    ════════════════════════════ */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2.5px solid #1a1a1a;
+      padding-bottom: 2mm;
+      margin-bottom: 5mm;
+    }
 
-  .page-header .section-label {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 6pt;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    color: #888;
-  }
+    .page-header .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 6pt;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #888;
+    }
 
-  .page-header .page-num {
-    font-family: 'Oswald', sans-serif;
-    font-size: 8pt;
-    color: #ccc;
-  }
+    .page-header .page-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 8pt;
+      color: #ccc;
+    }
 
-  h1.art {
-    font-family: 'Bebas Neue', 'Oswald', sans-serif;
-    font-size: 30pt;
-    line-height: 0.95;
-    text-transform: uppercase;
-    margin-bottom: 4mm;
-    letter-spacing: -0.5px;
-  }
+    h1.art {
+      font-family: 'Bebas Neue', 'Oswald', sans-serif;
+      font-size: 30pt;
+      line-height: 0.95;
+      text-transform: uppercase;
+      margin-bottom: 4mm;
+      letter-spacing: -0.5px;
+    }
 
-  h1.art span { color: #c0390b; }
+    h1.art span { color: #c0390b; }
 
-  h2.art {
-    font-family: 'Oswald', sans-serif;
-    font-size: 13pt;
-    text-transform: uppercase;
-    border-left: 4px solid #e8a020;
-    padding-left: 3mm;
-    margin: 4mm 0 2mm;
-  }
+    h2.art {
+      font-family: 'Oswald', sans-serif;
+      font-size: 13pt;
+      text-transform: uppercase;
+      border-left: 4px solid #e8a020;
+      padding-left: 3mm;
+      margin: 4mm 0 2mm;
+    }
 
-  h3.art {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 7.5pt;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: #c0390b;
-    margin: 3mm 0 1mm;
-  }
+    h3.art {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #c0390b;
+      margin: 3mm 0 1mm;
+    }
 
-  p.body {
-    font-size: 7.5pt;
-    line-height: 1.65;
-    margin-bottom: 2mm;
-  }
+    p.body {
+      font-size: 7.5pt;
+      line-height: 1.65;
+      margin-bottom: 2mm;
+    }
 
-  p.intro {
-    font-size: 9pt;
-    line-height: 1.6;
-    font-style: italic;
-    color: #333;
-    margin-bottom: 3mm;
-    border-left: 3px solid #e8a020;
-    padding-left: 3mm;
-  }
+    p.intro {
+      font-size: 9pt;
+      line-height: 1.6;
+      font-style: italic;
+      color: #333;
+      margin-bottom: 3mm;
+      border-left: 3px solid #e8a020;
+      padding-left: 3mm;
+    }
 
-  .pull {
-    font-family: 'Oswald', sans-serif;
-    font-size: 13pt;
-    line-height: 1.3;
-    background: #1a1a1a;
-    color: #f5f0e8;
-    padding: 4mm 5mm;
-    margin: 4mm 0;
-    border-left: 5px solid #e8a020;
-  }
+    .pull {
+      font-family: 'Oswald', sans-serif;
+      font-size: 13pt;
+      line-height: 1.3;
+      background: #1a1a1a;
+      color: #f5f0e8;
+      padding: 4mm 5mm;
+      margin: 4mm 0;
+      border-left: 5px solid #e8a020;
+    }
 
-  .pull em { color: #e8a020; font-style: normal; }
+    .pull em { color: #e8a020; font-style: normal; }
 
-  .mono-block {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 6.5pt;
-    background: #eee8d5;
-    border: 1px dashed #999;
-    padding: 2.5mm 3mm;
-    line-height: 1.8;
-    white-space: pre;
-    margin: 2mm 0;
-  }
+    .mono-block {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 6.5pt;
+      background: #eee8d5;
+      border: 1px dashed #999;
+      padding: 2.5mm 3mm;
+      line-height: 1.8;
+      white-space: pre;
+      margin: 2mm 0;
+    }
 
-  .callout {
-    border: 2px solid #1a1a1a;
-    padding: 3mm 4mm;
-    margin: 3mm 0;
-    font-size: 7pt;
-    line-height: 1.6;
-  }
+    .callout {
+      border: 2px solid #1a1a1a;
+      padding: 3mm 4mm;
+      margin: 3mm 0;
+      font-size: 7pt;
+      line-height: 1.6;
+    }
 
-  .callout.red {
-    border-color: #c0390b;
-    background: #fff5f0;
-  }
+    .callout.red {
+      border-color: #c0390b;
+      background: #fff5f0;
+    }
 
-  .callout strong {
-    font-family: 'Oswald', sans-serif;
-    font-size: 8.5pt;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 1.5mm;
-  }
+    .callout strong {
+      font-family: 'Oswald', sans-serif;
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 1.5mm;
+    }
 
-  .callout.red strong { color: #c0390b; }
+    .callout.red strong { color: #c0390b; }
 
-  ul.zine-list {
-    padding-left: 5mm;
-    font-size: 7pt;
-    line-height: 1.8;
-  }
+    ul.zine-list {
+      padding-left: 5mm;
+      font-size: 7pt;
+      line-height: 1.8;
+    }
 
-  ul.zine-list li { margin-bottom: 0.5mm; }
+    ul.zine-list li { margin-bottom: 0.5mm; }
 
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4mm;
-    margin: 3mm 0;
-  }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+      margin: 3mm 0;
+    }
 
-  .two-col .cell {
-    border: 1.5px solid #1a1a1a;
-    padding: 2mm 2.5mm;
-    font-size: 6.5pt;
-    line-height: 1.5;
-  }
+    .two-col .cell {
+      border: 1.5px solid #1a1a1a;
+      padding: 2mm 2.5mm;
+      font-size: 6.5pt;
+      line-height: 1.5;
+    }
 
-  .two-col .cell strong {
-    font-family: 'Oswald', sans-serif;
-    font-size: 8pt;
-    text-transform: uppercase;
-    display: block;
-    margin-bottom: 1mm;
-  }
+    .two-col .cell strong {
+      font-family: 'Oswald', sans-serif;
+      font-size: 8pt;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 1mm;
+    }
 
-  .tag-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.5mm;
-    margin-top: 3mm;
-  }
+    .tag-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5mm;
+      margin-top: 3mm;
+    }
 
-  .tag {
-    background: #1a1a1a;
-    color: #f5f0e8;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 5.5pt;
-    padding: 0.5mm 2mm;
-    letter-spacing: 0.5px;
-  }
+    .tag {
+      background: #1a1a1a;
+      color: #f5f0e8;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 5.5pt;
+      padding: 0.5mm 2mm;
+      letter-spacing: 0.5px;
+    }
 
-  /* ── PAGE FOOTER ── */
-  .page-foot {
-    position: absolute;
-    bottom: 8mm; left: 12mm; right: 12mm;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid #999;
-    padding-top: 2mm;
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 5.5pt;
-    color: #888;
-  }
+    /* ── PAGE FOOTER ── */
+    .page-foot {
+      position: absolute;
+      bottom: 8mm; left: 12mm; right: 12mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #999;
+      padding-top: 2mm;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 5.5pt;
+      color: #888;
+    }
 
-  .page-foot .url { color: #c0390b; font-weight: bold; font-size: 6pt; }
+    .page-foot .url { color: #c0390b; font-weight: bold; font-size: 6pt; }
 
-  /* ════════════════════════════
-     BACK COVER
-  ════════════════════════════ */
-  .back-cover { background: #f5f0e8; }
+    /* ════════════════════════════
+       BACK COVER
+    ════════════════════════════ */
+    .back-cover { background: #f5f0e8; }
 
-  .bc-big {
-    font-family: 'Bebas Neue', 'Oswald', sans-serif;
-    font-size: 42pt;
-    line-height: 1;
-    text-transform: uppercase;
-    color: #1a1a1a;
-    margin-bottom: 5mm;
-  }
+    .bc-big {
+      font-family: 'Bebas Neue', 'Oswald', sans-serif;
+      font-size: 42pt;
+      line-height: 1;
+      text-transform: uppercase;
+      color: #1a1a1a;
+      margin-bottom: 5mm;
+    }
 
-  .bc-big span { color: #e8a020; }
+    .bc-big span { color: #e8a020; }
 
-  .barcode-fake {
-    font-family: 'IBM Plex Mono', monospace;
-    font-size: 5pt;
-    letter-spacing: 3px;
-    color: #1a1a1a;
-    border-top: 1.5px solid #1a1a1a;
-    border-bottom: 1.5px solid #1a1a1a;
-    padding: 2mm 0;
-    text-align: center;
-    margin: 4mm 0;
-    word-break: break-all;
-  }
+    .barcode-fake {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 5pt;
+      letter-spacing: 3px;
+      color: #1a1a1a;
+      border-top: 1.5px solid #1a1a1a;
+      border-bottom: 1.5px solid #1a1a1a;
+      padding: 2mm 0;
+      text-align: center;
+      margin: 4mm 0;
+      word-break: break-all;
+    }
 
-  .support-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 2mm;
-    margin: 3mm 0;
-  }
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2mm;
+      margin: 3mm 0;
+    }
 
-  .support-item {
-    border: 1.5px solid #1a1a1a;
-    padding: 2mm;
-    text-align: center;
-    font-size: 6pt;
-    font-family: 'IBM Plex Mono', monospace;
-  }
+    .support-item {
+      border: 1.5px solid #1a1a1a;
+      padding: 2mm;
+      text-align: center;
+      font-size: 6pt;
+      font-family: 'IBM Plex Mono', monospace;
+    }
 
-  .support-item .emoji { font-size: 11pt; display: block; margin-bottom: 1mm; }
+    .support-item .emoji { font-size: 11pt; display: block; margin-bottom: 1mm; }
 
-</style>
+  </style>
 </head>
 <body>
 
@@ -382,7 +382,7 @@
   <div class="cover-issue">
     DDD Fanzine #1<br/>
     Documentation-Driven Development<br/>
-    v1.0 — April 2026<br/>
+    v1.1 — June 2026<br/>
     github.com/documentationfirst
   </div>
 
@@ -465,8 +465,8 @@
   <div class="callout">
     <strong>The DDD Loop</strong>
     <div class="mono-block">PO   →  specification/specs-functional.md
-Dev  →  technical/specs-technical.md
-AI   →  reads, executes, writes done/*.md</div>
+      Dev  →  technical/specs-technical.md
+      AI   →  reads, executes, writes done/*.md</div>
   </div>
 
   <div class="callout" style="margin-top:3mm;border-color:#e8a020;background:#fdf8e8;">
@@ -595,11 +595,11 @@ AI   →  reads, executes, writes done/*.md</div>
     </div>
   </div>
 
-  <h3 class="art">The permanent- convention</h3>
+  <h3 class="art">The 'permanent-' convention</h3>
   <div class="mono-block">skills/
-├── permanent-dev-typescript.md  ← survives
-├── permanent-architecture.md    ← survives
-└── onboarding-notes.md          ← reset on new context</div>
+    ├── permanent-dev-typescript.md  ← survives
+    ├── permanent-architecture.md    ← survives
+    └── onboarding-notes.md          ← reset on new context</div>
 
   <p class="body" style="font-size:6.5pt;color:#555;margin-top:2mm;">Any file prefixed <code>permanent-</code> in <code>skills/</code>, <code>specification/</code> or <code>technical/</code> is <strong>kept when switching to a new context</strong>. Everything else is cleared.</p>
 
@@ -758,12 +758,19 @@ AI   →  reads, executes, writes done/*.md</div>
     <span class="page-num">08</span>
   </div>
 
-  <h2 class="art">The IDE Plugin</h2>
-  <p class="body">Native plugins for JetBrains and VSCode that auto-detect your <code>.ai_context/</code> folder, inject context into every AI request, scaffold new documentation templates, and — crucially — propose structured <code>.md</code> drafts from your current conversation.</p>
-
   <div class="callout">
     <strong>The idea</strong>
     The conversation is the raw material. The plugin reads it, structures it, and proposes a versioned document. The developer reviews and commits. The knowledge is captured — not lost in a chat log.
+  </div>
+
+  <h2 class="art">DDD ⊃ SDD</h2>
+  <p class="body">Spec-Driven Development (spec-kit, Kiro, Tessl) turns <em>intent</em> into specs — an excellent generation engine. But those tools are feature-scoped and their specs are ephemeral. They all emit Markdown.</p>
+
+  <p class="body">DDD is the <strong>superset</strong>: it hosts, versions and compounds those specs across the whole project lifecycle. Drop <code>requirements.md</code> straight into <code>specification/</code>, <code>design.md</code> into <code>technical/</code> — then add what SDD lacks: the contract, the execution memory, the Knowledge Capital.</p>
+
+  <div class="callout" style="margin-top:2mm;border-color:#c0390b;">
+    <strong>SDD asks, DDD answers</strong>
+    SDD: <em>"how do I turn intent into a spec?"</em> — DDD: <em>"and where that spec lives, versions and compounds — for the whole project, forever."</em>
   </div>
 
   <h2 class="art">DDD + MCP</h2>
@@ -777,6 +784,7 @@ AI   →  reads, executes, writes done/*.md</div>
   <div class="tag-strip">
     <span class="tag">#DDD</span>
     <span class="tag">#ContextEngineering</span>
+    <span class="tag">#SDD</span>
     <span class="tag">#MCP</span>
     <span class="tag">#IDEPlugin</span>
     <span class="tag">#KnowledgeCapital</span>
