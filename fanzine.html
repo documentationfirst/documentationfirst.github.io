@@ -738,7 +738,6 @@
     <br/><br/>
     <em style="font-size:6pt;color:#888;">⚠️ malus.sh proposes AI robots that reconstruct any open source lib from its docs alone — "zero attribution, zero copyleft." Real or not, it proves the point: when docs outlive code, IP law hasn't caught up.</em>
     <br/>
-    <em style="font-size:6pt;color:#c0390b;">A team that loses its codebase can rebuild. A team that loses its Knowledge Capital starts from zero.</em>
   </div>
 
   <div class="page-foot">
@@ -763,17 +762,13 @@
     The conversation is the raw material. The plugin reads it, structures it, and proposes a versioned document. The developer reviews and commits. The knowledge is captured — not lost in a chat log.
   </div>
 
-  <h2 class="art">DDD ⊃ SDD</h2>
-  <p class="body">Spec-Driven Development (spec-kit, Kiro, Tessl) turns <em>intent</em> into specs — an excellent generation engine. But those tools are feature-scoped and their specs are ephemeral. They all emit Markdown.</p>
-
-  <p class="body">DDD is the <strong>superset</strong>: it hosts, versions and compounds those specs across the whole project lifecycle. Drop <code>requirements.md</code> straight into <code>specification/</code>, <code>design.md</code> into <code>technical/</code> — then add what SDD lacks: the contract, the execution memory, the Knowledge Capital.</p>
-
-  <div class="callout" style="margin-top:2mm;border-color:#c0390b;">
-    <strong>SDD asks, DDD answers</strong>
-    SDD: <em>"how do I turn intent into a spec?"</em> — DDD: <em>"and where that spec lives, versions and compounds — for the whole project, forever."</em>
-  </div>
-
-  <h2 class="art">DDD + MCP</h2>
+  <h2 class="art">DDD above SDD + xd-contract</h2>
+<p class="body">Keep SDD specs in their native folders. DDD links the current spec and task list, adds project memory and writes execution reports. Click files to read them in the IDE.</p>
+<p class="body">Import, read and export <code>api/x-md-openapi.yaml</code>. The structural validator checks the document; application tests must establish conformance.</p>
+<div class="callout"><strong>A Call for a New Kind of License</strong>
+Reconstructible specifications deserve recognition as generic code. REA and AI-assisted reconstruction sharpen questions of provenance and rights. Patentability remains subject to legal criteria; the Living Knowledge License is a proposal.
+<a href="https://documentationfirst.ai/knowledge-rights.html">Read the proposal and sources</a>.</div>
+<h2 class="art">DDD + MCP</h2>
   <p class="body">The Model Context Protocol (MCP) by Anthropic formalises what DDD does informally: structured context injection for AI agents. DDD is a human workflow built on the same principle — and a natural fit for MCP-compatible tooling.</p>
 
   <p class="body">As MCP matures, <code>.ai_context/</code> becomes a portable context server that any MCP-compatible agent can consume. Write once, serve everywhere.</p>

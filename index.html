@@ -8,7 +8,7 @@
   <meta property="og:description" content="A manifesto for Human–AI collaborative software engineering through a SDD overlayer." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="http://www.documentationfirst.ai" />
-  <link rel="canonical" href="http://www.documentationfirst.ai" />
+  <link rel="canonical" href="https://documentationfirst.ai/" />
   <title>Documentation Driven Development</title>
   <style>
     :root {
@@ -34,6 +34,8 @@
       font-size: 17px;
       overflow-x: hidden;
     }
+
+    a { color: var(--accent); }
 
     /* ── HERO ── */
     .hero {
@@ -417,10 +419,10 @@
   </div>
 
   <div class="cta-group" style="margin: 15px;">
-    <a href="poster" class="btn btn-primary" target="_blank">
+    <a href="poster.html" class="btn btn-primary" target="_blank">
       🖼️ Printable Poster
     </a>
-    <a href="fanzine" class="btn btn-primary" target="_blank">
+    <a href="fanzine.html" class="btn btn-primary" target="_blank">
       📄 Printable Manifesto
     </a>
 
@@ -431,13 +433,34 @@
       🔵 VSCode Plugin
     </a>
   </div>
+  <div class="cta-group"><a class="btn btn-secondary" href="sdd.html">DDD above SDD</a><a class="btn btn-secondary" href="xd-contract.html">xd-contract</a><a class="btn btn-primary" href="knowledge-rights.html">Knowledge &amp; rights</a></div>
   <p class="version">Open · Versionable · CC BY 4.0</p>
 </div>
+
+
+<section id="sdd-overlayer"><div class="container">
+  <h2>DDD above SDD</h2>
+  <p>Read your existing SDD specifications in place. The IntelliJ and VS Code panels add project context, linked specs, Markdown tasks and execution reports around your chosen process.</p>
+  <p><a href="sdd.html">Connect spec-kit or another SDD tool →</a></p>
+</div></section>
+<section id="xd-contract"><div class="container">
+  <h2>xd-contract — a portable application contract</h2>
+  <p>Import a contract, open it from the panel and export a faithful copy. Markdown explains intent; the contract defines models and rules; implementation tests establish conformance.</p>
+  <p><a href="xd-contract.html">Import, read and export →</a> · <a href="contracts/x-md-openapi.yaml" download>Download an example</a></p>
+</div></section>
+<section id="license-call" style="background:#171323;border-block:1px solid #a855f7"><div class="container">
+  <h2>A Call for a New Kind of License</h2>
+  <p style="font-size:1.25rem">A reconstructible technical specification deserves recognition as <strong>generic code</strong>: engineering knowledge that survives a change of implementation language.</p>
+  <p>AI-assisted reverse engineering, including REA, makes provenance, attribution and reuse conditions more pressing. We call for examination of how such specifications express potentially patentable technical inventions, while distinguishing that proposal from current law.</p>
+  <p>The Living Knowledge License remains a proposal. A YAML contract creates no automatic patent right, and a generated rewrite does not automatically escape existing rights.</p>
+  <p><a class="btn btn-primary" href="knowledge-rights.html">Read the proposal, legal distinctions and sources →</a></p>
+</div></section>
 
 <!-- ══════════════════════════════ TABLE OF CONTENTS ══════════════════════════════ -->
 <section id="toc-section" style="background: var(--surface); border-bottom: 1px solid var(--border);">
   <div class="container">
     <h2 style="margin-bottom: 24px;">Table of Contents</h2>
+    <p><a href="#sdd-overlayer">DDD above SDD</a> · <a href="#xd-contract">xd-contract</a> · <a href="#license-call">Knowledge &amp; rights</a></p>
     <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(9, auto); grid-auto-flow: column; gap: 4px 40px; font-size: 15px;">
       <a href="#problem" style="color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:1px solid var(--border);"><span style="font-size:20px;margin-right:6px;">①</span> The Problem</a>
       <a href="#documental-engineering" style="color:var(--muted);text-decoration:none;padding:4px 0;border-bottom:1px solid var(--border);"><span style="font-size:20px;margin-right:6px;">②</span> Documental Engineering &amp; 3S Rule</a>
@@ -650,17 +673,17 @@ Developer / PO
       <div class="card" style="border-color: var(--accent2);">
         <div class="icon">🌟</div>
         <h4>vision.md <span style="font-size:11px;color:var(--accent2);font-weight:400;">permanent</span></h4>
-        <p>The product vision and epic goals. Written once at init. Never reset. The strategic north star for every context and every step.</p>
+        <p>The product vision and epic goals. Rewritten on New Vision. The strategic north star for every context and every step.</p>
       </div>
       <div class="card" style="border-color: var(--accent2);">
         <div class="icon">🗺️</div>
         <h4>steps/ <span style="font-size:11px;color:var(--accent2);font-weight:400;">permanent</span></h4>
-        <p>Roadmap phases and features — one file per milestone. Created at init, enriched over time. Never reset.</p>
+        <p>Roadmap phases and features — one file per milestone. Created at init, enriched over time. Reset on New Vision.</p>
       </div>
       <div class="card">
         <div class="icon">🎯</div>
         <h4>CONTEXT.md <span style="font-size:11px;color:var(--muted);font-weight:400;">contextual</span></h4>
-        <p>The current unit of work: title, description, todo list. The agent reads this first. Reset on every new context.</p>
+        <p>Permanent project identity, stack and conventions. Active task metadata lives in dev-context.json.</p>
       </div>
       <div class="card">
         <div class="icon">📋</div>
@@ -675,7 +698,7 @@ Developer / PO
       <div class="card">
         <div class="icon">✅</div>
         <h4>tasks/done/ <span style="font-size:11px;color:var(--muted);font-weight:400;">AI-written</span></h4>
-        <p>Execution reports written by the AI after each task: every change, every decision, every trade-off. Fully reset on new context. Git is the archive.</p>
+        <p>Execution reports written by the AI after each task: every change, every decision, every trade-off. Non-permanent reports are reset; explicitly retained reports survive. Git preserves committed history.</p>
       </div>
       <div class="card" style="border-color: var(--accent);">
         <div class="icon">🎓</div>
@@ -690,12 +713,12 @@ Developer / PO
       </thead>
       <tbody>
       <tr><td><code>CONTRACT.md</code></td><td>Dev (init)</td><td style="color:var(--accent2);">Permanent</td></tr>
-      <tr><td><code>vision.md</code></td><td>Dev (init)</td><td style="color:var(--accent2);">Permanent</td></tr>
-      <tr><td><code>steps/</code></td><td>Dev</td><td style="color:var(--accent2);">Permanent</td></tr>
-      <tr><td><code>CONTEXT.md</code></td><td>Dev</td><td>Reset on new context</td></tr>
+      <tr><td><code>vision.md</code></td><td>Dev (init)</td><td style="color:var(--accent2);">Reset on New Vision</td></tr>
+      <tr><td><code>steps/</code></td><td>Dev</td><td style="color:var(--accent2);">Reset on New Vision</td></tr>
+      <tr><td><code>CONTEXT.md</code></td><td>Dev</td><td>Permanent</td></tr>
       <tr><td><code>tasks/specification/</code></td><td>PO</td><td>Reset (except <code>permanent-*</code>)</td></tr>
       <tr><td><code>tasks/technical/</code></td><td>Dev</td><td>Reset (except <code>permanent-*</code>)</td></tr>
-      <tr><td><code>tasks/done/</code></td><td>AI</td><td>Fully reset</td></tr>
+      <tr><td><code>tasks/done/</code></td><td>AI</td><td>Reset except permanent-*; choose reports to retain</td></tr>
       <tr><td><code>skills/</code></td><td>Dev</td><td style="color:var(--accent);">permanent-* kept, others reset</td></tr>
       </tbody>
     </table>
@@ -1331,53 +1354,7 @@ skills/
 
     <div class="divider"></div>
 
-    <!-- CALL FOR LICENSE -->
-    <div style="
-      margin-top: 32px;
-      background: #12101a;
-      border: 1px solid #a855f7;
-      border-radius: 12px;
-      padding: 32px;
-      box-shadow: 0 0 0 1px #a855f722, 0 12px 48px -8px #a855f755;
-    ">
-      <div style="font-size: 28px; margin-bottom: 12px;">⚖️</div>
-      <h2 style="margin-bottom: 20px; color: #c084fc; font-size: 1.5rem;">A Call for a New Kind of License</h2>
-      <p>
-        Current open-source licenses — MIT, Apache, GPL, CC BY — were designed for <strong>artifacts</strong>:
-        files that exist at a point in time. DDD documentation is not an artifact.
-        It is a <strong>living, compounding context</strong> — closer to a methodology, a knowledge base,
-        and a collaborative memory than a static file.
-      </p>
-      <p>We propose the concept of a <strong style="color: #c084fc;">Living Knowledge License</strong>:</p>
-      <table style="margin: 20px 0;">
-        <thead>
-        <tr><th>Traditional license assumes…</th><th>Living Knowledge License assumes…</th></tr>
-        </thead>
-        <tbody>
-        <tr><td>The value is in the artifact</td><td>The value is in the accumulated context</td></tr>
-        <tr><td>A copy is equivalent to the original</td><td>A fork diverges and must be maintained separately</td></tr>
-        <tr><td>Authorship is a moment in time</td><td>Authorship is a continuous, multi-agent contribution</td></tr>
-        <tr><td>The license governs distribution</td><td>The license governs contribution, attribution, and evolution</td></tr>
-        </tbody>
-      </table>
-      <p>
-        This is not a formal legal license — yet. It is a call for the open-source community to recognize
-        that <strong>AI-assisted, documentation-driven projects represent a new category of intellectual property</strong>
-        that existing licenses were not designed to protect or govern.
-      </p>
-      <p style="color: #c084fc; font-weight: 600; margin-bottom: 8px;">Open questions for the community</p>
-      <ul style="list-style: none; margin: 0 0 24px; padding: 0;">
-        <li style="padding: 5px 0; color: #c9d1d9;">❓ Who owns the Knowledge Capital when an AI agent contributes to it?</li>
-        <li style="padding: 5px 0; color: #c9d1d9;">❓ How should attribution work when a <code>.md</code> is co-authored by a dev, a PO, and an AI?</li>
-        <li style="padding: 5px 0; color: #c9d1d9;">❓ What are the obligations of a fork that builds on accumulated DDD context?</li>
-        <li style="padding: 5px 0; color: #c9d1d9;">❓ How do we license a methodology — not just its output?</li>
-      </ul>
-      <blockquote style="border-left-color: #a855f7; margin: 0;">
-        The code belongs to the license.<br>
-        The context belongs to the team.<br>
-        <strong>We need a license that understands the difference.</strong>
-      </blockquote>
-    </div>
+    <p><a href="#license-call">Read the Living Knowledge License proposal and the discussion of patents and reverse engineering.</a></p>
   </div>
 </section>
 
@@ -1898,14 +1875,14 @@ Git — versioned snapshot of code AND context</pre>
     <p style="max-width:700px;margin-bottom:16px;color:var(--muted);">
       SDD tools are excellent <strong>spec-generation engines</strong> — and what they produce is Markdown.
       That output drops straight into DDD's <code>tasks/specification/</code> and <code>tasks/technical/</code>.
-      <strong>DDD engulfs SDD</strong>: they generate specs, DDD hosts, versions, and compounds them for the whole project lifecycle.
+      <strong>DDD reads SDD artifacts in place</strong>: specs and tasks remain in their native layout; DDD adds IDE navigation and project memory.
     </p>
     <div class="card-grid" style="margin-bottom:40px;">
 
       <div class="card" style="border-color:var(--accent3);">
         <div class="icon">🧭</div>
         <h4><a href="https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html" target="_blank" style="color:var(--accent3);text-decoration:none;">Spec-Driven Development — Martin Fowler</a></h4>
-        <p>Birgitta Böckeler's field guide to the three SDD tools (Kiro, spec-kit, Tessl). Frames the shift: the spec becomes the source artifact, code becomes a projection the agent regenerates. DDD is the permanent home for those specs.</p>
+        <p>Birgitta Böckeler's field guide to the three SDD tools (Kiro, spec-kit, Tessl). Frames the shift: the spec becomes the source artifact, code becomes a projection the agent regenerates. DDD links those specs to project context without moving them.</p>
       </div>
 
       <div class="card" style="border-color:var(--accent3);">
@@ -1929,7 +1906,7 @@ Git — versioned snapshot of code AND context</pre>
       <div class="card" style="border-color:var(--accent3);">
         <div class="icon">🧩</div>
         <h4><a href="https://tessl.io" target="_blank" style="color:var(--accent3);text-decoration:none;">Tessl</a></h4>
-        <p>Goes spec-centric: the <code>.spec.md</code> file <em>is</em> the source, the generated code is disposable. The purest expression of SDD — and a natural upstream producer of the specs DDD keeps alive and versioned.</p>
+        <p>Goes spec-centric: the <code>.spec.md</code> file <em>is</em> the source, the generated code is disposable. The purest expression of SDD — and a natural upstream producer of the specs DDD reads at their original location.</p>
       </div>
 
       <div class="card" style="border-color:var(--accent3);">
@@ -2079,6 +2056,9 @@ Git — versioned snapshot of code AND context</pre>
     </button>
   </div>
   <div class="toc-sidebar-list">
+    <a href="#sdd-overlayer" onclick="closeTocSidebar()">DDD above SDD</a>
+    <a href="#xd-contract" onclick="closeTocSidebar()">xd-contract</a>
+    <a href="#license-call" onclick="closeTocSidebar()">A Call for a New Kind of License</a>
     <a href="#problem"           onclick="closeTocSidebar()"><span class="toc-num">①</span> The Problem</a>
     <a href="#documental-engineering" onclick="closeTocSidebar()"><span class="toc-num">②</span> Documental Engineering &amp; 3S Rule</a>
     <a href="#loop"              onclick="closeTocSidebar()"><span class="toc-num">③</span> The DDD Loop</a>
