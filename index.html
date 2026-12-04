@@ -18,7 +18,7 @@
       --text: #e6edf3;
       --muted: #8b949e;
       --accent: #58dfff;
-      --accent2: #3fb950;
+      --accent2: #33f04b;
       --accent3: #f78166;
       --code-bg: #1f2937;
       --tag-bg: #1c2a3a;
@@ -825,7 +825,7 @@ Developer / PO
       <tr style="background: #12221a;">
         <td><strong><code>skills/</code></strong></td>
         <td><strong>Role, stack, conventions, domain expertise</strong></td>
-        <td><strong style="color: #3fb950;">Persists across all contexts (<code>permanent-*</code>)</strong></td>
+        <td><strong style="color: #33f04b;">Persists across all contexts (<code>permanent-*</code>)</strong></td>
       </tr>
       </tbody>
     </table>
@@ -1040,7 +1040,7 @@ skills/
         <tr><td>Average across 19 models</td><td style="color:#f78166;font-weight:600;">~50% of content corrupted</td></tr>
         <tr><td>At 100 interactions</td><td style="color:#f78166;">No plateau — monotonic decline</td></tr>
         <tr><td>With agentic tool use</td><td style="color:#f78166;">+6% additional degradation</td></tr>
-        <tr style="background:#12221a;"><td><strong>Python code (verifiable domain)</strong></td><td style="color:#3fb950;font-weight:600;">98%+ accuracy — the only domain that held</td></tr>
+        <tr style="background:#12221a;"><td><strong>Python code (verifiable domain)</strong></td><td style="color:#33f04b;font-weight:600;">98%+ accuracy — the only domain that held</td></tr>
         </tbody>
       </table>
 
@@ -1527,9 +1527,9 @@ Git — versioned snapshot of code AND context</pre>
       </tr>
       <tr style="background: #12221a;">
         <td><strong>DDD + IDE plugin</strong></td>
-        <td><strong style="color: #3fb950;">Automated, local</strong></td>
-        <td><strong style="color: #3fb950;">Full (committed)</strong></td>
-        <td><strong style="color: #3fb950;">None</strong></td>
+        <td><strong style="color: #33f04b;">Automated, local</strong></td>
+        <td><strong style="color: #33f04b;">Full (committed)</strong></td>
+        <td><strong style="color: #33f04b;">None</strong></td>
       </tr>
       </tbody>
     </table>
@@ -1591,9 +1591,9 @@ Git — versioned snapshot of code AND context</pre>
         <p style="font-size: 14px; color: var(--muted);">The content layer. Structured, versioned, explicit knowledge — committed in Git alongside the code.</p>
         <p style="font-size: 13px; margin-top: 10px;">✅ Works everywhere<br>✅ Versionable<br>✅ Team-wide<br>✅ Auditable</p>
       </div>
-      <div class="card" style="border-color: #3fb950;">
+      <div class="card" style="border-color: #33f04b;">
         <div class="icon">🔌</div>
-        <h4 style="color: #3fb950;">MCP</h4>
+        <h4 style="color: #33f04b;">MCP</h4>
         <p style="font-size: 14px; color: var(--muted);">The transport layer. Automates injection of your <code>.ai_context/</code> into the agent — no manual attachment needed.</p>
         <p style="font-size: 13px; margin-top: 10px;">✅ Multi-agent setups<br>✅ Shared team context<br>⚠️ Requires infrastructure<br>⚠️ Not needed for solo dev</p>
       </div>
@@ -1671,12 +1671,12 @@ Git — versioned snapshot of code AND context</pre>
       </thead>
       <tbody>
       <tr><td>What is stored</td><td>Structured rules, specs, decisions</td><td>Semantic agent memory (versioned)</td><td>Implicit facts, conversation history</td></tr>
-      <tr><td>Who writes it</td><td style="color:#3fb950;">Humans — deliberately</td><td style="color:#e3b341;">Agent — auto-aggregated</td><td style="color:#f78166;">Agent — automatically</td></tr>
-      <tr><td>Versionable</td><td style="color:#3fb950;">✅ Plain Git</td><td style="color:#3fb950;">✅ Cryptographic</td><td style="color:#f78166;">❌ Opaque vector store</td></tr>
-      <tr><td>Human-readable</td><td style="color:#3fb950;">✅ Plain Markdown</td><td style="color:#e3b341;">⚠️ Semantic paths</td><td style="color:#f78166;">❌ Embeddings</td></tr>
-      <tr><td>Works with GitHub Copilot</td><td style="color:#3fb950;">✅ Yes</td><td style="color:#f78166;">❌ memoir-compatible only</td><td style="color:#f78166;">❌ Closed environment</td></tr>
-      <tr><td>Infrastructure cost</td><td style="color:#3fb950;">Zero</td><td style="color:#e3b341;">memoir-ai.dev service</td><td style="color:#e3b341;">Vector DB + embeddings, always-on</td></tr>
-      <tr><td>Corruption prevention</td><td style="color:#3fb950;">Human review + Git commit</td><td style="color:#e3b341;">Rollback after the fact</td><td style="color:#f78166;">None</td></tr>
+      <tr><td>Who writes it</td><td style="color:#33f04b;">Humans — deliberately</td><td style="color:#e3b341;">Agent — auto-aggregated</td><td style="color:#f78166;">Agent — automatically</td></tr>
+      <tr><td>Versionable</td><td style="color:#33f04b;">✅ Plain Git</td><td style="color:#33f04b;">✅ Cryptographic</td><td style="color:#f78166;">❌ Opaque vector store</td></tr>
+      <tr><td>Human-readable</td><td style="color:#33f04b;">✅ Plain Markdown</td><td style="color:#e3b341;">⚠️ Semantic paths</td><td style="color:#f78166;">❌ Embeddings</td></tr>
+      <tr><td>Works with GitHub Copilot</td><td style="color:#33f04b;">✅ Yes</td><td style="color:#f78166;">❌ memoir-compatible only</td><td style="color:#f78166;">❌ Closed environment</td></tr>
+      <tr><td>Infrastructure cost</td><td style="color:#33f04b;">Zero</td><td style="color:#e3b341;">memoir-ai.dev service</td><td style="color:#e3b341;">Vector DB + embeddings, always-on</td></tr>
+      <tr><td>Corruption prevention</td><td style="color:#33f04b;">Human review + Git commit</td><td style="color:#e3b341;">Rollback after the fact</td><td style="color:#f78166;">None</td></tr>
       </tbody>
     </table>
   </div>
@@ -1766,7 +1766,7 @@ Git — versioned snapshot of code AND context</pre>
       <img src="certif-badge.svg" width="220" height="220" alt="Documentation First Certified Badge" style="display:inline-block;"/>
 
       <p style="color: var(--muted); font-size: 13px; margin-top: 12px; margin-bottom: 0;">
-        The <strong style="color: #3fb950;">AI Documentation First</strong> badge <br>
+        The <strong style="color: #33f04b;">AI Documentation First</strong> badge <br>
         displayed on your GitHub repo, website, and job postings.
       </p>
     </div>
@@ -1793,17 +1793,17 @@ Git — versioned snapshot of code AND context</pre>
     <div style="
       margin-top: 40px;
       background: #12101a;
-      border: 1px solid #3fb950;
+      border: 1px solid #33f04b;
       border-radius: 12px;
       padding: 32px;
-      box-shadow: 0 0 0 1px #3fb95022, 0 12px 48px -8px #3fb95044;
+      box-shadow: 0 0 0 1px #33f04b22, 0 12px 48px -8px #33f04b44;
       text-align: center;
     ">
       <div style="font-size: 36px; margin-bottom: 12px;">🏆</div>
-      <h3 style="color: #3fb950; font-size: 1.3rem; margin: 0 0 12px;">Apply for Certification</h3>
+      <h3 style="color: #33f04b; font-size: 1.3rem; margin: 0 0 12px;">Apply for Certification</h3>
       <a href="mailto:certification@documentationfirst.ai?subject=Documentation First Certification Request" style="
         display: inline-flex; align-items: center; gap: 8px;
-        background: #3fb950; color: #0d1117;
+        background: #33f04b; color: #0d1117;
         padding: 14px 32px; border-radius: 8px;
         font-weight: 700; font-size: 15px; text-decoration: none;
         transition: opacity 0.15s, transform 0.15s;
